@@ -1,12 +1,15 @@
-import { PrismaClient } from "@prisma/client";
 import { fetchStore } from "./fortnite-service.js";
 import { sendNotification } from "./notify-service.js";
 import { FortniteStoreEntry } from "../types/fortnite.js";
 
-const prisma = new PrismaClient();
+export async function checkFavorites(
+  favorites: { name: string }[]
+): Promise<string[]> {
+  if (favorites.length === 0) {
+    console.log("⚠️ Nenhum favorito cadastrado, nada para comparar.");
+    return [];
+  }
 
-export async function checkFavorites(): Promise<string[]> {
-  const favorites = await prisma.favorite.findMany();
   const storeItems = await fetchStore();
 
   const shopItemNames: string[] = storeItems.flatMap(
@@ -37,8 +40,9 @@ export async function checkFavorites(): Promise<string[]> {
     }
   );
 
+  console.log(`🛒 ${shopItemNames.length} itens na loja hoje.`);
   console.log(
-    "⭐ Favoritos no banco:",
+    "⭐ Favoritos:",
     favorites.map((f) => f.name)
   );
 

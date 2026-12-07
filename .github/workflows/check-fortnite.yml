@@ -26,5 +26,5 @@ jobs:
 
       - name: Run cron job
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK }}
         run: npm run cron

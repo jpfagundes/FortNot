@@ -2,10 +2,7 @@ import "dotenv/config";
 import express from "express";
 import favoriteRoutes from "./routes/favorites-routes.js";
 import { checkFavorites } from "./services/check-favorites.js";
-import "./cron.js";
-import dotenv from "dotenv";
-
-dotenv.config();
+import { listFavorites } from "./services/favorites-service.js";
 
 const app = express();
 app.use(express.json());
@@ -16,8 +13,7 @@ app.listen(3000, () => {
   console.log("Servidor rodando na porta 3000");
 });
 
-checkFavorites().then(result =>
-  console.log("Teste manual:", result)
-);
-
-checkFavorites().then(result => console.log("Teste manual:", result));
+listFavorites()
+  .then(checkFavorites)
+  .then((result) => console.log("Teste manual:", result))
+  .catch((err) => console.error("Erro no teste manual:", err));
