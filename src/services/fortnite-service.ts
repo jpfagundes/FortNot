@@ -1,23 +1,20 @@
 import axios from "axios";
-import { FortniteStoreEntry } from "../types/fortnite.js";
+import { FortniteShop } from "../types/fortnite.js";
 
-const API_KEY = process.env.FORT_API_KEY;
+const SHOP_URL = "https://fortnite-api.com/v2/shop";
 
-export async function fetchStore(): Promise<FortniteStoreEntry[]> {
-  try {
-    const url = "https://fortnite-api.com/v2/shop";
-    
-    const response = await axios.get(url, {
-      headers: {
-        "Authorization": API_KEY,
-      },
-    });
+export async function fetchStore(): Promise<FortniteShop> {
+  const apiKey = process.env.FORT_API_KEY;
 
-    const shopData = response.data.data;
+  const response = await axios.get(SHOP_URL, {
+    headers: apiKey ? { Authorization: apiKey } : {},
+  });
 
-    return shopData.entries || [];
-  } catch (err) {
-    console.error("Erro ao buscar loja do Fortnite:", err);
-    return [];
+  const shopData = response.data?.data;
+
+  if (!shopData?.date || !Array.isArray(shopData.entries)) {
+    throw new Error("Resposta inesperada da API da loja do Fortnite.");
   }
+
+  return { date: shopData.date, entries: shopData.entries };
 }

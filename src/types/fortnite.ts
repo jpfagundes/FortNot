@@ -66,6 +66,10 @@ export interface FortniteStoreEntry {
   finalPrice?: number;
   regularPrice?: number;
 
+  // Período em que a oferta fica na loja (ISO 8601, UTC)
+  inDate?: string;
+  outDate?: string;
+
   // O mais confiável
   brItems?: FortniteBrItem[];
 
@@ -73,4 +77,12 @@ export interface FortniteStoreEntry {
   items?: { name: string }[];
 
   [key: string]: any;
+}
+
+// ----------------------------
+// Resposta da loja
+// ----------------------------
+export interface FortniteShop {
+  date: string; // dia da loja (ISO 8601, UTC)
+  entries: FortniteStoreEntry[];
 }
